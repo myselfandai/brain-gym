@@ -1,10 +1,10 @@
 """Neuer Tag -> Startscreen mit frischem Rätsel; Pause-Knopf neben „Neues Spiel“; Teilen-Screen mit QR-Code.
 Aufruf: python3 tools/add_pause_share_newday.py <datei>  (ändert die Datei an Ort und Stelle)
-qr_path.txt: QR-Code für https://alexanderruebsam.github.io/brain-gym/ (Version 4-M, 33 Module + 1 Rand),
-mit macOS CoreImage (CIQRCodeGenerator) erzeugt, als SVG-Pfad im 35er-Raster."""
+qr_path.txt: QR-Code für https://myselfandai.github.io/brain-gym/ erste Zeile Rastergröße, zweite Zeile SVG-Pfad;
+erzeugt mit: osascript -l JavaScript tools/make_qr.js <url>"""
 import os, sys
 p = sys.argv[1]; s = open(p, encoding='utf-8').read()
-QR = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qr_path.txt')).read().strip()
+QR_N, QR = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qr_path.txt')).read().strip().split('\n')
 
 def rep(old, new, count=1):
     global s
@@ -65,7 +65,7 @@ rep('''    <p class="start-info" id="start-info"></p>
 rep('<div class="record" id="daily" hidden', f'''<div class="record" id="share" hidden role="dialog" aria-label="Teilen" data-t-aria="share">
   <div class="record-inner share-inner">
     <div class="record-word" id="share-word" aria-hidden="true"></div>
-    <div class="qr-card"><svg viewBox="0 0 35 35" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="35" height="35" fill="#fff"/><path fill="#2c1a33" d="{QR}"/></svg></div>
+    <div class="qr-card"><svg viewBox="0 0 {QR_N} {QR_N}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="{QR_N}" height="{QR_N}" fill="#fff"/><path fill="#2c1a33" d="{QR}"/></svg></div>
     <button class="start-btn share-link" id="share-link" type="button"><b data-t="shareLink">Link teilen</b></button>
     <p class="record-close" id="share-msg"></p>
   </div>
@@ -154,7 +154,7 @@ rep("  // ---------- Wiring ----------", """  // ---------- Pause ----------
   pauseEl.addEventListener('click', resume);
 
   // ---------- Teilen ----------
-  const APP_URL = 'https://alexanderruebsam.github.io/brain-gym/';
+  const APP_URL = 'https://myselfandai.github.io/brain-gym/';
   const shareEl = $('share');
   document.querySelectorAll('.share-btn').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();

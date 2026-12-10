@@ -343,7 +343,7 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   <header>
     <h1>Brain <span>Gym</span></h1>
     <div class="stats">
-      <div class="stat"><span class="label" data-t="today">Heute</span><b id="today">1 / 3</b></div>
+      <div class="stat best-hold" id="today-stat"><span class="label" data-t="today">Heute</span><b id="today">1 / 3</b></div>
       <div class="stat best-hold" id="best-stat" title="Lange drücken zum Zurücksetzen" data-t-title="bestTitle"><span class="label" data-t="best">Bestzeit</span><b id="best">–</b></div>
       <div class="stat"><span class="label" data-t="time">Zeit</span><b id="timer">00:00</b></div>
     </div>
@@ -444,7 +444,7 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
 <div class="record" id="share" hidden role="dialog" aria-label="Teilen" data-t-aria="share">
   <div class="record-inner share-inner">
     <div class="record-word" id="share-word" aria-hidden="true"></div>
-    <div class="qr-card"><svg viewBox="0 0 35 35" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="35" height="35" fill="#fff"/><path fill="#2c1a33" d="M1 1h7v1h-7zM10 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h2v1h-2zM24 1h1v1h-1zM27 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h2v1h-2zM16 2h1v1h-1zM19 2h1v1h-1zM23 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h2v1h-2zM15 3h2v1h-2zM20 3h1v1h-1zM22 3h2v1h-2zM25 3h1v1h-1zM27 3h1v1h-1zM29 3h3v1h-3zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h5v1h-5zM19 4h1v1h-1zM22 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM29 4h3v1h-3zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h2v1h-2zM13 5h1v1h-1zM15 5h3v1h-3zM21 5h1v1h-1zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h3v1h-3zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h2v1h-2zM15 6h1v1h-1zM18 6h3v1h-3zM23 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h7v1h-7zM9 8h5v1h-5zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h3v1h-3zM1 9h1v1h-1zM3 9h5v1h-5zM12 9h1v1h-1zM14 9h2v1h-2zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h3v1h-3zM27 9h5v1h-5zM1 10h2v1h-2zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM17 10h5v1h-5zM24 10h1v1h-1zM27 10h2v1h-2zM30 10h2v1h-2zM33 10h1v1h-1zM2 11h3v1h-3zM6 11h6v1h-6zM14 11h3v1h-3zM18 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h2v1h-2zM1 12h3v1h-3zM5 12h1v1h-1zM8 12h2v1h-2zM12 12h3v1h-3zM16 12h4v1h-4zM21 12h1v1h-1zM25 12h2v1h-2zM29 12h4v1h-4zM1 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h2v1h-2zM15 13h3v1h-3zM21 13h6v1h-6zM28 13h3v1h-3zM33 13h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM9 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM32 14h2v1h-2zM2 15h1v1h-1zM7 15h11v1h-11zM19 15h1v1h-1zM21 15h3v1h-3zM26 15h2v1h-2zM30 15h1v1h-1zM32 15h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM22 16h1v1h-1zM25 16h4v1h-4zM31 16h1v1h-1zM4 17h2v1h-2zM7 17h2v1h-2zM12 17h1v1h-1zM16 17h3v1h-3zM23 17h2v1h-2zM26 17h1v1h-1zM28 17h2v1h-2zM33 17h1v1h-1zM1 18h1v1h-1zM4 18h3v1h-3zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h2v1h-2zM17 18h1v1h-1zM19 18h4v1h-4zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM33 18h1v1h-1zM1 19h1v1h-1zM3 19h3v1h-3zM7 19h1v1h-1zM9 19h1v1h-1zM16 19h2v1h-2zM19 19h1v1h-1zM21 19h2v1h-2zM26 19h4v1h-4zM31 19h2v1h-2zM1 20h2v1h-2zM6 20h1v1h-1zM10 20h1v1h-1zM13 20h4v1h-4zM21 20h3v1h-3zM27 20h5v1h-5zM33 20h1v1h-1zM2 21h2v1h-2zM5 21h1v1h-1zM7 21h4v1h-4zM13 21h2v1h-2zM19 21h1v1h-1zM22 21h1v1h-1zM28 21h3v1h-3zM32 21h2v1h-2zM1 22h1v1h-1zM3 22h1v1h-1zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h7v1h-7zM21 22h4v1h-4zM27 22h1v1h-1zM30 22h1v1h-1zM33 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM7 23h6v1h-6zM20 23h1v1h-1zM22 23h2v1h-2zM28 23h3v1h-3zM32 23h1v1h-1zM1 24h1v1h-1zM3 24h4v1h-4zM8 24h2v1h-2zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM30 24h3v1h-3zM1 25h1v1h-1zM3 25h1v1h-1zM6 25h2v1h-2zM10 25h1v1h-1zM12 25h2v1h-2zM15 25h1v1h-1zM18 25h4v1h-4zM23 25h1v1h-1zM25 25h5v1h-5zM32 25h2v1h-2zM9 26h3v1h-3zM17 26h5v1h-5zM23 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM1 27h7v1h-7zM10 27h9v1h-9zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h2v1h-2zM12 28h3v1h-3zM17 28h4v1h-4zM24 28h2v1h-2zM29 28h3v1h-3zM33 28h1v1h-1zM1 29h1v1h-1zM3 29h3v1h-3zM7 29h1v1h-1zM9 29h3v1h-3zM14 29h4v1h-4zM21 29h3v1h-3zM25 29h6v1h-6zM1 30h1v1h-1zM3 30h3v1h-3zM7 30h1v1h-1zM9 30h3v1h-3zM16 30h1v1h-1zM18 30h2v1h-2zM22 30h1v1h-1zM25 30h2v1h-2zM29 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM1 31h1v1h-1zM3 31h3v1h-3zM7 31h1v1h-1zM9 31h4v1h-4zM15 31h4v1h-4zM21 31h1v1h-1zM24 31h1v1h-1zM27 31h2v1h-2zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h3v1h-3zM19 32h1v1h-1zM22 32h1v1h-1zM26 32h2v1h-2zM29 32h3v1h-3zM1 33h7v1h-7zM9 33h4v1h-4zM15 33h2v1h-2zM18 33h1v1h-1zM21 33h1v1h-1zM23 33h4v1h-4zM28 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1z"/></svg></div>
+    <div class="qr-card"><svg viewBox="0 0 31 31" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="31" height="31" fill="#fff"/><path fill="#2c1a33" d="M1 1h7v1h-7zM9 1h5v1h-5zM17 1h1v1h-1zM20 1h2v1h-2zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM14 2h1v1h-1zM17 2h3v1h-3zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h2v1h-2zM20 3h1v1h-1zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h2v1h-2zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2zM13 6h2v1h-2zM17 6h1v1h-1zM20 6h2v1h-2zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM9 8h2v1h-2zM12 8h1v1h-1zM16 8h3v1h-3zM20 8h1v1h-1zM1 9h1v1h-1zM3 9h2v1h-2zM6 9h3v1h-3zM10 9h2v1h-2zM15 9h6v1h-6zM23 9h1v1h-1zM26 9h1v1h-1zM28 9h2v1h-2zM1 10h1v1h-1zM3 10h2v1h-2zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM20 10h6v1h-6zM29 10h1v1h-1zM2 11h4v1h-4zM7 11h2v1h-2zM10 11h2v1h-2zM13 11h1v1h-1zM17 11h3v1h-3zM21 11h3v1h-3zM27 11h2v1h-2zM2 12h1v1h-1zM5 12h2v1h-2zM12 12h4v1h-4zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h2v1h-2zM29 12h1v1h-1zM1 13h1v1h-1zM3 13h3v1h-3zM7 13h2v1h-2zM10 13h1v1h-1zM13 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM26 13h2v1h-2zM2 14h1v1h-1zM5 14h2v1h-2zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h5v1h-5zM20 14h2v1h-2zM23 14h1v1h-1zM27 14h3v1h-3zM7 15h5v1h-5zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h6v1h-6zM27 15h3v1h-3zM1 16h2v1h-2zM4 16h2v1h-2zM13 16h1v1h-1zM15 16h2v1h-2zM19 16h1v1h-1zM22 16h2v1h-2zM25 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM4 17h4v1h-4zM11 17h1v1h-1zM15 17h1v1h-1zM20 17h3v1h-3zM25 17h2v1h-2zM28 17h1v1h-1zM2 18h2v1h-2zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h3v1h-3zM1 19h1v1h-1zM4 19h2v1h-2zM7 19h5v1h-5zM13 19h4v1h-4zM18 19h1v1h-1zM21 19h2v1h-2zM24 19h2v1h-2zM27 19h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM8 20h2v1h-2zM11 20h6v1h-6zM18 20h1v1h-1zM21 20h2v1h-2zM24 20h2v1h-2zM27 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM6 21h2v1h-2zM10 21h2v1h-2zM13 21h3v1h-3zM18 21h10v1h-10zM9 22h1v1h-1zM12 22h2v1h-2zM17 22h3v1h-3zM21 22h1v1h-1zM25 22h5v1h-5zM1 23h7v1h-7zM9 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM28 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h2v1h-2zM13 24h5v1h-5zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM10 25h1v1h-1zM12 25h2v1h-2zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h5v1h-5zM27 25h3v1h-3zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h1v1h-1zM11 26h3v1h-3zM16 26h2v1h-2zM21 26h2v1h-2zM25 26h2v1h-2zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h2v1h-2zM18 27h2v1h-2zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h3v1h-3zM14 28h2v1h-2zM17 28h1v1h-1zM21 28h1v1h-1zM23 28h4v1h-4zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h3v1h-3zM15 29h2v1h-2zM20 29h2v1h-2zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1z"/></svg></div>
     <button class="start-btn share-link" id="share-link" type="button"><b data-t="shareLink">Link teilen</b></button>
     <p class="record-close" id="share-msg"></p>
   </div>
@@ -562,7 +562,10 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
     return { date: today(), count: 0 };
   }
   function setDaily(v) { try { localStorage.setItem('sudoku-daily', JSON.stringify(v)); } catch {} }
-  const limitReached = () => daily().count >= LIMIT;
+  // Verstecktes Ausschalten des Tageslimits (lange auf „Heute“ drücken)
+  const unlimited = () => { try { return localStorage.getItem('brain-gym-unlimited') === '1'; } catch { return false; } };
+  const limitLabel = () => unlimited() ? '∞' : LIMIT;
+  const limitReached = () => !unlimited() && daily().count >= LIMIT;
 
   // Startet ein neues Rätsel, solange das Tageskontingent reicht; sonst kommt „Bis morgen!“.
   // Gezählt wird ein Rätsel erst beim ersten Spielzug, Level wechseln oder neu mischen kostet nichts.
@@ -576,7 +579,7 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
     S.counted = true;
   }
   // Nummer des aktuellen Rätsels heute: ein noch nicht gezähltes Rätsel ist das nächste
-  const puzzleNo = () => Math.min(Math.max(daily().count + (S && S.counted === false ? 1 : 0), 1), LIMIT);
+  const puzzleNo = () => { const n = Math.max(daily().count + (S && S.counted === false ? 1 : 0), 1); return unlimited() ? n : Math.min(n, LIMIT); };
 
   function untilTomorrow() {
     const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -599,6 +602,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   // ---------- Sprachen ----------
   const TEXT = {
     de: {
+      limitOffQ: 'Tageslimit aufheben?', limitOffInfo: 'Dann kannst du beliebig viele Rätsel am Tag spielen. Wieder einschalten: lange auf „Heute“ drücken.', limitOffYes: 'Aufheben',
+      limitOnQ: 'Tageslimit wieder einschalten?', limitOnInfo: 'Dann sind wieder höchstens drei Rätsel am Tag möglich.', limitOnYes: 'Einschalten', limitOffDone: 'Tageslimit aufgehoben.', limitOnDone: 'Tageslimit wieder an.',
       resetQ: 'Alle Bestzeiten löschen?', resetInfo: 'Das gilt für alle vier Level und lässt sich nicht rückgängig machen.', resetYes: 'Löschen', resetNo: 'Abbrechen', resetDone: 'Bestzeiten gelöscht.', bestTitle: 'Lange drücken zum Zurücksetzen',
       pause: 'Pause', pauseTitle: 'Pause (P)', tapResume: 'Tippen zum Weiterspielen', share: 'Teilen', shareLink: 'Link teilen', scan: 'Mit der Handykamera scannen', copied: 'Link kopiert!',
       shareText: 'Brain Gym – drei Sudokus am Tag', pauseWord: 'PAUSE', shareWord: 'TEILEN!',
@@ -627,6 +632,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
       cHard: n => `Hier passen noch ${n} Zahlen. Nochmal „Tipp“ zeigt ein leichteres Feld.`,
     },
     en: {
+      limitOffQ: 'Remove the daily limit?', limitOffInfo: 'You can then play as many puzzles a day as you like. To switch it back on, long-press “Today”.', limitOffYes: 'Remove',
+      limitOnQ: 'Turn the daily limit back on?', limitOnInfo: 'You’ll be back to at most three puzzles a day.', limitOnYes: 'Turn on', limitOffDone: 'Daily limit removed.', limitOnDone: 'Daily limit back on.',
       resetQ: 'Delete all best times?', resetInfo: 'This applies to all four levels and can’t be undone.', resetYes: 'Delete', resetNo: 'Cancel', resetDone: 'Best times deleted.', bestTitle: 'Long-press to reset',
       pause: 'Pause', pauseTitle: 'Pause (P)', tapResume: 'Tap to resume', share: 'Share', shareLink: 'Share link', scan: 'Scan with your phone camera', copied: 'Link copied!',
       shareText: 'Brain Gym – three sudokus a day', pauseWord: 'PAUSE', shareWord: 'SHARE!',
@@ -655,6 +662,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
       cHard: n => `${n} numbers still fit here. Tap “Hint” again for an easier cell.`,
     },
     it: {
+      limitOffQ: 'Togliere il limite giornaliero?', limitOffInfo: 'Potrai giocare tutti i puzzle che vuoi. Per riattivarlo, tieni premuto „Oggi“.', limitOffYes: 'Togli',
+      limitOnQ: 'Riattivare il limite giornaliero?', limitOnInfo: 'Tornerai a un massimo di tre puzzle al giorno.', limitOnYes: 'Riattiva', limitOffDone: 'Limite giornaliero tolto.', limitOnDone: 'Limite giornaliero riattivato.',
       resetQ: 'Cancellare tutti i record?', resetInfo: 'Vale per tutti e quattro i livelli e non si può annullare.', resetYes: 'Cancella', resetNo: 'Annulla', resetDone: 'Record cancellati.', bestTitle: 'Tieni premuto per azzerare',
       pause: 'Pausa', pauseTitle: 'Pausa (P)', tapResume: 'Tocca per riprendere', share: 'Condividi', shareLink: 'Condividi link', scan: 'Inquadra con la fotocamera', copied: 'Link copiato!',
       shareText: 'Brain Gym – tre sudoku al giorno', pauseWord: 'PAUSA', shareWord: 'CONDIVIDI!',
@@ -683,6 +692,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
       cHard: n => `Qui ci stanno ancora ${n} numeri. Tocca di nuovo “Aiuto” per una casella più facile.`,
     },
     ja: {
+      limitOffQ: '1日の上限を解除しますか？', limitOffInfo: '1日に何問でも遊べるようになります。元に戻すには「今日」を長押し。', limitOffYes: '解除',
+      limitOnQ: '1日の上限を戻しますか？', limitOnInfo: 'また1日3問までになります。', limitOnYes: '戻す', limitOffDone: '1日の上限を解除しました。', limitOnDone: '1日の上限を戻しました。',
       resetQ: 'ベストタイムをすべて消去しますか？', resetInfo: '4つのレベルすべてが対象で、元に戻せません。', resetYes: '消去', resetNo: 'キャンセル', resetDone: 'ベストタイムを消去しました。', bestTitle: '長押しでリセット',
       pause: '一時停止', pauseTitle: '一時停止 (P)', tapResume: 'タップして再開', share: 'シェア', shareLink: 'リンクをシェア', scan: 'スマホのカメラで読み取ってね', copied: 'リンクをコピーしました！',
       shareText: 'Brain Gym – 1日3問の数独', pauseWord: 'ポーズ', shareWord: 'シェア！',
@@ -813,7 +824,7 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
     $('bomb').setAttribute('aria-label', tr().bombLeft(S.bombs));
     $('notes-state').textContent = S.notesMode ? tr().on : tr().off;
     $('best').textContent = best ? fmt(best) : '–';
-    $('today').textContent = `${puzzleNo()} / ${LIMIT}`;
+    $('today').textContent = `${puzzleNo()} / ${limitLabel()}`;
     $('again').textContent = limitReached() ? tr().doneToday : tr().next;
     $('timer').textContent = fmt(S.seconds);
     $('win').hidden = !S.solved;
@@ -1036,7 +1047,7 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   pauseEl.addEventListener('click', resume);
 
   // ---------- Teilen ----------
-  const APP_URL = 'https://alexanderruebsam.github.io/brain-gym/';
+  const APP_URL = 'https://myselfandai.github.io/brain-gym/';
   const shareEl = $('share');
   document.querySelectorAll('.share-btn').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
@@ -1070,26 +1081,45 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNewDay(); });
   window.addEventListener('pageshow', () => checkNewDay());
 
-  // ---------- Bestzeiten zurücksetzen ----------
-  // Lange drücken (0,7 s) auf „Bestzeit“ öffnet die Abfrage; kurzes Tippen tut nichts.
-  const resetEl = $('reset'), bestStat = $('best-stat');
-  let holdTimer = null;
-  const endHold = () => { clearTimeout(holdTimer); holdTimer = null; bestStat.classList.remove('holding'); };
-  bestStat.addEventListener('pointerdown', e => {
-    if (e.button > 0) return;
-    endHold(); bestStat.classList.add('holding');
-    holdTimer = setTimeout(() => { endHold(); openReset(); }, 700);
-  });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => bestStat.addEventListener(t, endHold));
-  bestStat.addEventListener('contextmenu', e => e.preventDefault());
-  function openReset() { resetEl.hidden = false; replay(resetEl); $('reset-no').focus(); }
-  function closeReset() { resetEl.hidden = true; resetEl.classList.remove('play'); }
+  // ---------- Versteckte Aktionen: lange drücken (0,7 s) -> Abfrage ----------
+  // „Bestzeit“: alle Bestzeiten löschen. „Heute“: Tageslimit aus- bzw. wieder einschalten. Kurzes Tippen tut nichts.
+  const resetEl = $('reset');
+  let confirmAction = null;
+  function longPress(el, fn) {
+    let timer = null;
+    const end = () => { clearTimeout(timer); timer = null; el.classList.remove('holding'); };
+    el.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      end(); el.classList.add('holding');
+      timer = setTimeout(() => { end(); fn(); }, 700);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, end));
+    el.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  function ask(q, info, yes, action) {
+    $('reset-q').textContent = q; $('reset-info').textContent = info; $('reset-yes').querySelector('b').textContent = yes;
+    confirmAction = action;
+    resetEl.hidden = false; replay(resetEl); $('reset-no').focus();
+  }
+  function closeReset() { resetEl.hidden = true; resetEl.classList.remove('play'); confirmAction = null; }
   resetEl.addEventListener('click', closeReset);
   $('reset-no').addEventListener('click', e => { e.stopPropagation(); closeReset(); });
   $('reset-yes').addEventListener('click', e => {
     e.stopPropagation();
+    const action = confirmAction; closeReset(); if (action) action();
+  });
+
+  longPress($('best-stat'), () => { const T = tr(); ask(T.resetQ, T.resetInfo, T.resetYes, () => {
     try { localStorage.removeItem('sudoku-best'); } catch {}
-    closeReset(); render(); toast(tr().resetDone);
+    render(); toast(tr().resetDone);
+  }); });
+
+  longPress($('today-stat'), () => {
+    const T = tr(), off = !unlimited();
+    ask(off ? T.limitOffQ : T.limitOnQ, off ? T.limitOffInfo : T.limitOnInfo, off ? T.limitOffYes : T.limitOnYes, () => {
+      try { if (off) localStorage.setItem('brain-gym-unlimited', '1'); else localStorage.removeItem('brain-gym-unlimited'); } catch {}
+      render(); updateStart(); toast(off ? tr().limitOffDone : tr().limitOnDone);
+    });
   });
 
   // ---------- Wiring ----------
@@ -1128,7 +1158,7 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   function updateStart() {
     const done = limitReached() && S.solved;
     const inProgress = !S.solved && S.values.some((v, k) => v && !S.puzzle[k]);
-    $('start-info').textContent = done ? tr().allDone(LIMIT) : tr().startInfo(puzzleNo(), LIMIT);
+    $('start-info').textContent = done ? tr().allDone(LIMIT) : tr().startInfo(puzzleNo(), limitLabel());
     $('start-label').textContent = inProgress ? tr().resume : tr().go;
   }
 
