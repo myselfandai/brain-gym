@@ -281,6 +281,35 @@ button:focus-visible, .cell:focus-visible { outline: 3px solid var(--accent); ou
 html:lang(ja) .start-btn { padding: 13px 30px; }
 html:lang(ja) .start-btn b { font-family: "Dela Gothic One", sans-serif; font-size: 1.75rem; letter-spacing: .02em; }
 html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label { letter-spacing: .04em; }
+/* ---- Pause und Teilen ---- */
+/* Pause und „Neues Spiel“ bleiben als Paar zusammen, auch wenn die Zeile umbricht */
+.levels .game-actions { margin-left: auto; display: flex; gap: 6px; }
+.levels .pause { padding: 0; width: 38px; display: grid; place-items: center; }
+.levels .pause svg { width: 13px; height: 13px; fill: var(--accent); }
+.levels .pause:disabled { opacity: .35; cursor: default; }
+.record-word .lp { font-size: min(21vw, 15vh, 8rem); margin-right: .18em; }
+.record-word .lsh { font-size: min(15vw, 10vh, 5.5rem); margin-right: .18em; }
+.record-word.jf .line span { font-family: "Dela Gothic One", sans-serif; -webkit-text-stroke: .012em var(--r-face); }
+.share-btn {
+  position: absolute; top: max(22px, calc(env(safe-area-inset-top, 0px) + 10px)); left: 50%; translate: -50% 0;
+  display: flex; align-items: center; gap: 7px; cursor: pointer;
+  font: 700 0.92rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--r-plum);
+  background: none; border: 2px solid var(--r-plum); border-radius: 999px; padding: 8px 13px 7px 10px;
+}
+.share-btn svg { width: 17px; height: 17px; fill: var(--r-plum); }
+.share-btn:focus { outline: none; }
+.share-btn:focus-visible { outline: 3px solid var(--r-plum); outline-offset: 3px; }
+#share { z-index: 51; } /* liegt auch über dem Pause-Screen */
+.share-inner { gap: 26px; }
+.qr-card {
+  width: min(64vw, 36vh, 250px); padding: 12px; background: #fff; line-height: 0;
+  border: 3px solid var(--r-plum); border-radius: 18px; box-shadow: 6px 6px 0 var(--r-side);
+}
+.qr-card svg { width: 100%; height: auto; display: block; }
+.record.play .qr-card { animation: rise .5s ease-out .3s both; }
+.share-link { padding: 12px 26px 9px; }
+.share-link b { font-size: 1.5rem; }
+html:lang(ja) .share-link b { font-family: "Dela Gothic One", sans-serif; font-size: 1.25rem; }
 .lang {
   position: absolute; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom, 0px));
   display: flex; justify-content: center; gap: 7px;
@@ -310,7 +339,10 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
     <button data-level="mittel" id="lv-mittel" data-t="lv_mittel">Mittel</button>
     <button data-level="schwer" id="lv-schwer" data-t="lv_schwer">Schwer</button>
     <button data-level="experte" id="lv-experte" data-t="lv_experte">Experte</button>
-    <button class="new" id="new" data-t="newGame">Neues Spiel</button>
+    <span class="game-actions">
+      <button class="pause" id="pause" type="button" aria-label="Pause" title="Pause (P)" data-t-aria="pause" data-t-title="pauseTitle"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="0" width="3.6" height="12" rx="1"/><rect x="7.4" y="0" width="3.6" height="12" rx="1"/></svg></button>
+      <button class="new" id="new" data-t="newGame">Neues Spiel</button>
+    </span>
   </div>
 
   <div class="board-wrap">
@@ -355,7 +387,7 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
   </div>
 
   <div class="pad" id="pad"></div>
-  <p class="hint-line" data-t="keys">Tastatur: Ziffern 1–9, Pfeiltasten, N für Notizen, Entf zum Löschen, B für Bombe. Orange heißt: Die Zahl steht doppelt in Zeile, Spalte oder Block.</p>
+  <p class="hint-line" data-t="keys">Tastatur: Ziffern 1–9, Pfeiltasten, N für Notizen, Entf zum Löschen, B für Bombe, P für Pause. Orange heißt: Die Zahl steht doppelt in Zeile, Spalte oder Block.</p>
 </div>
 
 <div class="record" id="record" hidden role="dialog" aria-live="assertive" aria-label="New best time">
@@ -382,12 +414,37 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
     <button class="start-btn" id="start-btn" type="button"><b id="start-label">Los geht’s!</b></button>
     <p class="start-info" id="start-info"></p>
   </div>
+  <button class="share-btn" id="share-btn" type="button">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7v7H0zM2 2v3h3V2zM9 0h7v7H9zM11 2v3h3V2zM0 9h7v7H0zM2 11v3h3v-3zM9 9h3v3H9zM12 12h4v4h-4zM14 9h2v2h-2zM9 13h2v3H9z" fill-rule="evenodd"/></svg>
+    <span data-t="share">Teilen</span>
+  </button>
   <div class="lang" id="lang" role="group" aria-label="Sprache" data-t-aria="language">
     <button type="button" data-lang="de" lang="de">DE</button>
     <button type="button" data-lang="en" lang="en">EN</button>
     <button type="button" data-lang="it" lang="it">IT</button>
     <button type="button" data-lang="ja" lang="ja">日本語</button>
   </div>
+</div>
+
+<div class="record" id="share" hidden role="dialog" aria-label="Teilen" data-t-aria="share">
+  <div class="record-inner share-inner">
+    <div class="record-word" id="share-word" aria-hidden="true"></div>
+    <div class="qr-card"><svg viewBox="0 0 35 35" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="35" height="35" fill="#fff"/><path fill="#2c1a33" d="M1 1h7v1h-7zM10 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h2v1h-2zM24 1h1v1h-1zM27 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h2v1h-2zM16 2h1v1h-1zM19 2h1v1h-1zM23 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h2v1h-2zM15 3h2v1h-2zM20 3h1v1h-1zM22 3h2v1h-2zM25 3h1v1h-1zM27 3h1v1h-1zM29 3h3v1h-3zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h5v1h-5zM19 4h1v1h-1zM22 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM29 4h3v1h-3zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h2v1h-2zM13 5h1v1h-1zM15 5h3v1h-3zM21 5h1v1h-1zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h3v1h-3zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h2v1h-2zM15 6h1v1h-1zM18 6h3v1h-3zM23 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h7v1h-7zM9 8h5v1h-5zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h3v1h-3zM1 9h1v1h-1zM3 9h5v1h-5zM12 9h1v1h-1zM14 9h2v1h-2zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h3v1h-3zM27 9h5v1h-5zM1 10h2v1h-2zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM17 10h5v1h-5zM24 10h1v1h-1zM27 10h2v1h-2zM30 10h2v1h-2zM33 10h1v1h-1zM2 11h3v1h-3zM6 11h6v1h-6zM14 11h3v1h-3zM18 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h2v1h-2zM1 12h3v1h-3zM5 12h1v1h-1zM8 12h2v1h-2zM12 12h3v1h-3zM16 12h4v1h-4zM21 12h1v1h-1zM25 12h2v1h-2zM29 12h4v1h-4zM1 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h2v1h-2zM15 13h3v1h-3zM21 13h6v1h-6zM28 13h3v1h-3zM33 13h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM9 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM32 14h2v1h-2zM2 15h1v1h-1zM7 15h11v1h-11zM19 15h1v1h-1zM21 15h3v1h-3zM26 15h2v1h-2zM30 15h1v1h-1zM32 15h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM22 16h1v1h-1zM25 16h4v1h-4zM31 16h1v1h-1zM4 17h2v1h-2zM7 17h2v1h-2zM12 17h1v1h-1zM16 17h3v1h-3zM23 17h2v1h-2zM26 17h1v1h-1zM28 17h2v1h-2zM33 17h1v1h-1zM1 18h1v1h-1zM4 18h3v1h-3zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h2v1h-2zM17 18h1v1h-1zM19 18h4v1h-4zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM33 18h1v1h-1zM1 19h1v1h-1zM3 19h3v1h-3zM7 19h1v1h-1zM9 19h1v1h-1zM16 19h2v1h-2zM19 19h1v1h-1zM21 19h2v1h-2zM26 19h4v1h-4zM31 19h2v1h-2zM1 20h2v1h-2zM6 20h1v1h-1zM10 20h1v1h-1zM13 20h4v1h-4zM21 20h3v1h-3zM27 20h5v1h-5zM33 20h1v1h-1zM2 21h2v1h-2zM5 21h1v1h-1zM7 21h4v1h-4zM13 21h2v1h-2zM19 21h1v1h-1zM22 21h1v1h-1zM28 21h3v1h-3zM32 21h2v1h-2zM1 22h1v1h-1zM3 22h1v1h-1zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h7v1h-7zM21 22h4v1h-4zM27 22h1v1h-1zM30 22h1v1h-1zM33 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM7 23h6v1h-6zM20 23h1v1h-1zM22 23h2v1h-2zM28 23h3v1h-3zM32 23h1v1h-1zM1 24h1v1h-1zM3 24h4v1h-4zM8 24h2v1h-2zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM30 24h3v1h-3zM1 25h1v1h-1zM3 25h1v1h-1zM6 25h2v1h-2zM10 25h1v1h-1zM12 25h2v1h-2zM15 25h1v1h-1zM18 25h4v1h-4zM23 25h1v1h-1zM25 25h5v1h-5zM32 25h2v1h-2zM9 26h3v1h-3zM17 26h5v1h-5zM23 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM1 27h7v1h-7zM10 27h9v1h-9zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h2v1h-2zM12 28h3v1h-3zM17 28h4v1h-4zM24 28h2v1h-2zM29 28h3v1h-3zM33 28h1v1h-1zM1 29h1v1h-1zM3 29h3v1h-3zM7 29h1v1h-1zM9 29h3v1h-3zM14 29h4v1h-4zM21 29h3v1h-3zM25 29h6v1h-6zM1 30h1v1h-1zM3 30h3v1h-3zM7 30h1v1h-1zM9 30h3v1h-3zM16 30h1v1h-1zM18 30h2v1h-2zM22 30h1v1h-1zM25 30h2v1h-2zM29 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM1 31h1v1h-1zM3 31h3v1h-3zM7 31h1v1h-1zM9 31h4v1h-4zM15 31h4v1h-4zM21 31h1v1h-1zM24 31h1v1h-1zM27 31h2v1h-2zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h3v1h-3zM19 32h1v1h-1zM22 32h1v1h-1zM26 32h2v1h-2zM29 32h3v1h-3zM1 33h7v1h-7zM9 33h4v1h-4zM15 33h2v1h-2zM18 33h1v1h-1zM21 33h1v1h-1zM23 33h4v1h-4zM28 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1z"/></svg></div>
+    <button class="start-btn share-link" id="share-link" type="button"><b data-t="shareLink">Link teilen</b></button>
+    <p class="record-close" id="share-msg"></p>
+  </div>
+</div>
+
+<div class="record" id="pause-screen" hidden role="dialog" aria-label="Pause" data-t-aria="pause">
+  <div class="record-inner">
+    <div class="record-word" id="pause-word" aria-hidden="true"></div>
+    <div class="record-time"><b id="pause-time">00:00</b><span id="pause-lv"></span></div>
+    <p class="record-close" data-t="tapResume">Tippen zum Weiterspielen</p>
+  </div>
+  <button class="share-btn" id="share-btn-pause" type="button">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7v7H0zM2 2v3h3V2zM9 0h7v7H9zM11 2v3h3V2zM0 9h7v7H0zM2 11v3h3v-3zM9 9h3v3H9zM12 12h4v4h-4zM14 9h2v2h-2zM9 13h2v3H9z" fill-rule="evenodd"/></svg>
+    <span data-t="share">Teilen</span>
+  </button>
 </div>
 
 <div class="record" id="daily" hidden role="dialog" aria-live="polite" aria-label="Bis morgen" data-t-aria="dailyAria">
@@ -506,7 +563,7 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
     pendingDaily = false;
     const { puzzle, solution } = generate(level);
     S = { level, puzzle, solution, values: puzzle.slice(), notes: new Array(81).fill(0),
-          selected: puzzle.indexOf(0), notesMode: false, hints: 0, bombs: BOMBS, seconds: 0, history: [], solved: false, counted: false };
+          selected: puzzle.indexOf(0), notesMode: false, hints: 0, bombs: BOMBS, seconds: 0, history: [], solved: false, counted: false, day: today() };
     closeRecord(); closeDaily(); render(); save(); startTimer();
   }
 
@@ -516,13 +573,15 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
   // ---------- Sprachen ----------
   const TEXT = {
     de: {
+      pause: 'Pause', pauseTitle: 'Pause (P)', tapResume: 'Tippen zum Weiterspielen', share: 'Teilen', shareLink: 'Link teilen', scan: 'Mit der Handykamera scannen', copied: 'Link kopiert!',
+      shareText: 'Brain Gym – drei Sudokus am Tag', pauseWord: 'PAUSE', shareWord: 'TEILEN!',
       today: 'Heute', best: 'Bestzeit', time: 'Zeit', levels: 'Schwierigkeit', grid: 'Sudoku-Raster', language: 'Sprache',
       lv_leicht: 'Leicht', lv_mittel: 'Mittel', lv_schwer: 'Schwer', lv_experte: 'Experte',
       newGame: 'Neues Spiel', solved: 'Gelöst!', next: 'Nächstes Rätsel', doneToday: 'Für heute fertig',
       undo: 'Zurück', erase: 'Löschen', notes: 'Notizen', hint: 'Tipp', on: 'AN', off: 'AUS',
       undoTitle: 'Rückgängig (Strg+Z)', eraseTitle: 'Löschen (Entf)', notesTitle: 'Notizen (N)', hintTitle: 'Tipp (H)',
       bomb: 'Bombe', bombTitle: 'Bombe: löscht alle Fehler (B)', bombHit: n => n === 1 ? 'Ein Fehler weggesprengt!' : `${n} Fehler weggesprengt!`, bombNone: 'Keine Fehler – die Bombe verpufft.', bombLeft: n => `Bombe, noch ${n}`,
-      keys: 'Tastatur: Ziffern 1–9, Pfeiltasten, N für Notizen, Entf zum Löschen, B für Bombe. Orange heißt: Die Zahl steht doppelt in Zeile, Spalte oder Block.',
+      keys: 'Tastatur: Ziffern 1–9, Pfeiltasten, N für Notizen, Entf zum Löschen, B für Bombe, P für Pause. Orange heißt: Die Zahl steht doppelt in Zeile, Spalte oder Block.',
       tapClose: 'Tippen zum Schließen', tag: 'Sudoku · drei Rätsel am Tag',
       go: 'Los geht’s!', resume: 'Weiterspielen',
       startInfo: (n, l) => `Heute: Rätsel ${n} von ${l}`, allDone: l => `Heute alle ${l} Rätsel geschafft`,
@@ -541,13 +600,15 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
       cHard: n => `Hier passen noch ${n} Zahlen. Nochmal „Tipp“ zeigt ein leichteres Feld.`,
     },
     en: {
+      pause: 'Pause', pauseTitle: 'Pause (P)', tapResume: 'Tap to resume', share: 'Share', shareLink: 'Share link', scan: 'Scan with your phone camera', copied: 'Link copied!',
+      shareText: 'Brain Gym – three sudokus a day', pauseWord: 'PAUSE', shareWord: 'SHARE!',
       today: 'Today', best: 'Best', time: 'Time', levels: 'Difficulty', grid: 'Sudoku grid', language: 'Language',
       lv_leicht: 'Easy', lv_mittel: 'Medium', lv_schwer: 'Hard', lv_experte: 'Expert',
       newGame: 'New game', solved: 'Solved!', next: 'Next puzzle', doneToday: 'Done for today',
       undo: 'Undo', erase: 'Erase', notes: 'Notes', hint: 'Hint', on: 'ON', off: 'OFF',
       undoTitle: 'Undo (Ctrl+Z)', eraseTitle: 'Erase (Del)', notesTitle: 'Notes (N)', hintTitle: 'Hint (H)',
       bomb: 'Bomb', bombTitle: 'Bomb: clears all mistakes (B)', bombHit: n => n === 1 ? '1 mistake blown away!' : `${n} mistakes blown away!`, bombNone: 'No mistakes – the bomb fizzles out.', bombLeft: n => `Bomb, ${n} left`,
-      keys: 'Keyboard: digits 1–9, arrow keys, N for notes, Del to erase, B for bomb. Orange means the number appears twice in a row, column or box.',
+      keys: 'Keyboard: digits 1–9, arrow keys, N for notes, Del to erase, B for bomb, P for pause. Orange means the number appears twice in a row, column or box.',
       tapClose: 'Tap to close', tag: 'Sudoku · three puzzles a day',
       go: 'Let’s go!', resume: 'Continue',
       startInfo: (n, l) => `Today: puzzle ${n} of ${l}`, allDone: l => `All ${l} puzzles done today`,
@@ -566,13 +627,15 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
       cHard: n => `${n} numbers still fit here. Tap “Hint” again for an easier cell.`,
     },
     it: {
+      pause: 'Pausa', pauseTitle: 'Pausa (P)', tapResume: 'Tocca per riprendere', share: 'Condividi', shareLink: 'Condividi link', scan: 'Inquadra con la fotocamera', copied: 'Link copiato!',
+      shareText: 'Brain Gym – tre sudoku al giorno', pauseWord: 'PAUSA', shareWord: 'CONDIVIDI!',
       today: 'Oggi', best: 'Record', time: 'Tempo', levels: 'Difficoltà', grid: 'Griglia del sudoku', language: 'Lingua',
       lv_leicht: 'Facile', lv_mittel: 'Medio', lv_schwer: 'Difficile', lv_experte: 'Esperto',
       newGame: 'Nuova partita', solved: 'Risolto!', next: 'Prossimo puzzle', doneToday: 'Finito per oggi',
       undo: 'Annulla', erase: 'Cancella', notes: 'Note', hint: 'Aiuto', on: 'ON', off: 'OFF',
       undoTitle: 'Annulla (Ctrl+Z)', eraseTitle: 'Cancella (Canc)', notesTitle: 'Note (N)', hintTitle: 'Aiuto (H)',
       bomb: 'Bomba', bombTitle: 'Bomba: cancella tutti gli errori (B)', bombHit: n => n === 1 ? 'Un errore spazzato via!' : `${n} errori spazzati via!`, bombNone: 'Nessun errore – la bomba fa cilecca.', bombLeft: n => `Bomba, ne restano ${n}`,
-      keys: 'Tastiera: cifre 1–9, frecce, N per le note, Canc per cancellare, B per la bomba. Arancione significa che il numero compare due volte nella riga, nella colonna o nel riquadro.',
+      keys: 'Tastiera: cifre 1–9, frecce, N per le note, Canc per cancellare, B per la bomba, P per la pausa. Arancione significa che il numero compare due volte nella riga, nella colonna o nel riquadro.',
       tapClose: 'Tocca per chiudere', tag: 'Sudoku · tre puzzle al giorno',
       go: 'Si parte!', resume: 'Continua',
       startInfo: (n, l) => `Oggi: puzzle ${n} di ${l}`, allDone: l => `Oggi tutti i ${l} puzzle completati`,
@@ -591,13 +654,15 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
       cHard: n => `Qui ci stanno ancora ${n} numeri. Tocca di nuovo “Aiuto” per una casella più facile.`,
     },
     ja: {
+      pause: '一時停止', pauseTitle: '一時停止 (P)', tapResume: 'タップして再開', share: 'シェア', shareLink: 'リンクをシェア', scan: 'スマホのカメラで読み取ってね', copied: 'リンクをコピーしました！',
+      shareText: 'Brain Gym – 1日3問の数独', pauseWord: 'ポーズ', shareWord: 'シェア！',
       today: '今日', best: 'ベスト', time: 'タイム', levels: '難易度', grid: '数独の盤面', language: '言語',
       lv_leicht: '初級', lv_mittel: '中級', lv_schwer: '上級', lv_experte: '達人',
       newGame: '新しい問題', solved: 'クリア！', next: '次の問題', doneToday: '今日はここまで',
       undo: '戻す', erase: '消す', notes: 'メモ', hint: 'ヒント', on: 'オン', off: 'オフ',
       undoTitle: '元に戻す (Ctrl+Z)', eraseTitle: '消す (Del)', notesTitle: 'メモ (N)', hintTitle: 'ヒント (H)',
       bomb: 'ボム', bombTitle: 'ボム：まちがいを全部消す (B)', bombHit: n => `まちがいを${n}個ふっとばした！`, bombNone: 'まちがいなし。ボムは不発。', bombLeft: n => `ボム 残り${n}`,
-      keys: 'キーボード：数字 1–9、矢印キー、N でメモ、Del で消去、B でボム。オレンジは、行・列・ブロックに同じ数字が重なっている印です。',
+      keys: 'キーボード：数字 1–9、矢印キー、N でメモ、Del で消去、B でボム、P で一時停止。オレンジは、行・列・ブロックに同じ数字が重なっている印です。',
       tapClose: 'タップして閉じる', tag: '数独・1日3問',
       go: 'スタート！', resume: 'つづける',
       startInfo: (n, l) => `今日：${l}問中${n}問目`, allDone: l => `今日の${l}問はすべてクリア`,
@@ -650,7 +715,17 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
     const [cls, html] = DAILY_WORD[lang];
     const w = $('daily-word'); w.className = 'record-word' + (cls ? ' ' + cls : ''); w.innerHTML = html;
     document.querySelectorAll('#lang [data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    setWord($('pause-word'), T.pauseWord, 'lp');
+    setWord($('share-word'), T.shareWord, 'lsh');
     if (S) { render(); updateStart(); }
+  }
+  // 3D-Schriftzug aus einzelnen Buchstaben, leicht verkippt wie die übrigen Screens
+  function setWord(el, text, cls) {
+    const tilt = ['rotate:-4deg', 'translate:0 6px', '', 'translate:0 -6px', '', 'translate:0 4px', '', 'translate:0 -4px', ''];
+    const chars = [...text], last = chars.length - 1;
+    el.className = 'record-word' + (lang === 'ja' ? ' jf' : '');
+    el.innerHTML = `<div class="line ${cls}">` +
+      chars.map((ch, k) => `<span style="--i:${k}; ${k === last && last > 2 ? 'rotate:6deg' : tilt[k] || ''}">${ch}</span>`).join('') + '</div>';
   }
   function setLang(l) {
     lang = l;
@@ -702,6 +777,7 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
     const best = bests()[S.level];
     document.querySelectorAll('.levels [data-level]').forEach(b => b.setAttribute('aria-pressed', b.dataset.level === S.level));
     $('notes').setAttribute('aria-pressed', S.notesMode);
+    $('pause').disabled = S.solved;
     $('bomb-n').textContent = S.bombs;
     $('bomb').disabled = S.solved || S.bombs <= 0;
     $('bomb').setAttribute('aria-label', tr().bombLeft(S.bombs));
@@ -912,9 +988,57 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
   function startTimer() {
     stopTimer();
     if (S.solved) return;
-    timerId = setInterval(() => { if (document.hidden || !$('start').hidden) return; S.seconds++; $('timer').textContent = fmt(S.seconds); if (S.seconds % 5 === 0) save(); }, 1000);
+    timerId = setInterval(() => { if (document.hidden || !$('start').hidden || !$('pause-screen').hidden) return; S.seconds++; $('timer').textContent = fmt(S.seconds); if (S.seconds % 5 === 0) save(); }, 1000);
   }
   function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
+
+  // ---------- Pause ----------
+  const pauseEl = $('pause-screen');
+  const replay = el => { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); };
+  function pause() {
+    if (S.solved || !$('start').hidden) return;
+    $('pause-time').textContent = fmt(S.seconds);
+    $('pause-lv').textContent = label(S.level);
+    pauseEl.hidden = false; replay(pauseEl); save();
+  }
+  function resume() { pauseEl.hidden = true; pauseEl.classList.remove('play'); }
+  $('pause').addEventListener('click', pause);
+  pauseEl.addEventListener('click', resume);
+
+  // ---------- Teilen ----------
+  const APP_URL = 'https://alexanderruebsam.github.io/brain-gym/';
+  const shareEl = $('share');
+  document.querySelectorAll('.share-btn').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    $('share-msg').textContent = tr().scan;
+    shareEl.hidden = false; replay(shareEl);
+  }));
+  shareEl.addEventListener('click', () => { shareEl.hidden = true; shareEl.classList.remove('play'); });
+  $('share-link').addEventListener('click', async e => {
+    e.stopPropagation();
+    if (navigator.share) { try { await navigator.share({ title: 'Brain Gym', text: tr().shareText, url: APP_URL }); } catch {} return; }
+    try { await navigator.clipboard.writeText(APP_URL); $('share-msg').textContent = tr().copied; }
+    catch { $('share-msg').textContent = APP_URL; }
+  });
+
+  // ---------- Neuer Tag ----------
+  // Ein Rätsel von gestern wird nicht fortgesetzt: neuer Tag heißt Startscreen mit frischem Rätsel.
+  function isNewDay() {
+    if (S.day) return S.day !== today();
+    try { const v = JSON.parse(localStorage.getItem('sudoku-daily') || 'null'); return !!v && v.date !== today(); } catch { return false; }
+  }
+  function showStart() {
+    resume(); shareEl.hidden = true;
+    const el = $('start'); el.hidden = false; replay(el); updateStart();
+  }
+  function checkNewDay() {
+    if (!S || !isNewDay()) return false;
+    newGame(S.level || 'mittel'); showStart();
+    return true;
+  }
+  // iPhone-Web-App bleibt oft im Hintergrund offen: beim Zurückkehren erneut prüfen
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNewDay(); });
+  window.addEventListener('pageshow', () => checkNewDay());
 
   // ---------- Wiring ----------
   document.querySelectorAll('.levels [data-level]').forEach(b => b.addEventListener('click', () => requestNewGame(b.dataset.level)));
@@ -929,6 +1053,7 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
   document.addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('.levels')) return;
     if (!$('start').hidden) return; // Start-Bildschirm offen: Eingaben gehen nicht ins Raster
+    if (!$('pause-screen').hidden) { if (/^(p|P| |Enter|Escape)$/.test(e.key)) { e.preventDefault(); resume(); } return; }
     const k = e.key;
     if ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -937,6 +1062,7 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
     if (k === 'n' || k === 'N') { S.notesMode = !S.notesMode; render(); save(); return; }
     if (k === 'h' || k === 'H') { hint(); return; }
     if (k === 'b' || k === 'B') { bomb(); return; }
+    if (k === 'p' || k === 'P') { pause(); return; }
     const mv = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[k];
     if (mv) {
       e.preventDefault();
@@ -956,7 +1082,9 @@ html:lang(ja) .record-time span, html:lang(ja) .start-info, html:lang(ja) .label
   function start(data) {
     const saved = (data && data.S) || store.get();
     if (saved && saved.solution && saved.values) {
-      S = saved; if (S.bombs === undefined) S.bombs = BOMBS; delete S.jokers; delete S.jokerCell; render(); startTimer();
+      S = saved; if (S.bombs === undefined) S.bombs = BOMBS; delete S.jokers; delete S.jokerCell;
+      if (isNewDay()) newGame(S.level || 'mittel');
+      else { if (!S.day) { S.day = today(); save(); } render(); startTimer(); }
     } else if (limitReached()) {
       newGame('mittel'); S.counted = true; // Spielstand fehlt, Kontingent aber verbraucht
     } else requestNewGame('mittel');
