@@ -15,18 +15,18 @@ rep('<div class="stat"><span class="label" data-t="today">Heute</span><b id="tod
 
 # ---------- Texte ----------
 T = {
-  'de': ("'Tageslimit aufheben?'", "'Dann kannst du beliebig viele Rätsel am Tag spielen. Wieder einschalten: lange auf „Heute“ drücken.'", "'Aufheben'",
+  'de': ("'Tageslimit für heute aufheben?'", "'Dann kannst du heute beliebig viele Rätsel spielen. Ab morgen gilt wieder: drei am Tag.'", "'Aufheben'",
          "'Tageslimit wieder einschalten?'", "'Dann sind wieder höchstens drei Rätsel am Tag möglich.'", "'Einschalten'",
-         "'Tageslimit aufgehoben.'", "'Tageslimit wieder an.'"),
-  'en': ("'Remove the daily limit?'", "'You can then play as many puzzles a day as you like. To switch it back on, long-press “Today”.'", "'Remove'",
+         "'Tageslimit für heute aufgehoben.'", "'Tageslimit wieder an.'"),
+  'en': ("'Remove today’s limit?'", "'You can play as many puzzles as you like today. From tomorrow it’s three a day again.'", "'Remove'",
          "'Turn the daily limit back on?'", "'You’ll be back to at most three puzzles a day.'", "'Turn on'",
-         "'Daily limit removed.'", "'Daily limit back on.'"),
-  'it': ("'Togliere il limite giornaliero?'", "'Potrai giocare tutti i puzzle che vuoi. Per riattivarlo, tieni premuto „Oggi“.'", "'Togli'",
+         "'Limit removed for today.'", "'Daily limit back on.'"),
+  'it': ("'Togliere il limite per oggi?'", "'Oggi potrai giocare tutti i puzzle che vuoi. Da domani si torna a tre al giorno.'", "'Togli'",
          "'Riattivare il limite giornaliero?'", "'Tornerai a un massimo di tre puzzle al giorno.'", "'Riattiva'",
-         "'Limite giornaliero tolto.'", "'Limite giornaliero riattivato.'"),
-  'ja': ("'1日の上限を解除しますか？'", "'1日に何問でも遊べるようになります。元に戻すには「今日」を長押し。'", "'解除'",
+         "'Limite tolto per oggi.'", "'Limite giornaliero riattivato.'"),
+  'ja': ("'今日だけ上限を解除しますか？'", "'今日は何問でも遊べます。明日からはまた1日3問です。'", "'解除'",
          "'1日の上限を戻しますか？'", "'また1日3問までになります。'", "'戻す'",
-         "'1日の上限を解除しました。'", "'1日の上限を戻しました。'"),
+         "'今日の上限を解除しました。'", "'1日の上限を戻しました。'"),
 }
 for l, (oq, oi, oy, nq, ni, ny, od, nd) in T.items():
     add = (f"limitOffQ: {oq}, limitOffInfo: {oi}, limitOffYes: {oy},\n      "
@@ -38,8 +38,8 @@ for l, (oq, oi, oy, nq, ni, ny, od, nd) in T.items():
 
 # ---------- Limit ----------
 rep("  const limitReached = () => daily().count >= LIMIT;",
-    """  // Verstecktes Ausschalten des Tageslimits (lange auf „Heute“ drücken)
-  const unlimited = () => { try { return localStorage.getItem('brain-gym-unlimited') === '1'; } catch { return false; } };
+    """  // Verstecktes Ausschalten des Tageslimits (lange auf „Heute“ drücken), gilt nur für den Tag, an dem es aktiviert wurde
+  const unlimited = () => { try { return localStorage.getItem('brain-gym-unlimited') === today(); } catch { return false; } };
   const limitLabel = () => unlimited() ? '∞' : LIMIT;
   const limitReached = () => !unlimited() && daily().count >= LIMIT;""")
 rep("  const puzzleNo = () => Math.min(Math.max(daily().count + (S && S.counted === false ? 1 : 0), 1), LIMIT);",
@@ -85,7 +85,7 @@ rep(old_block, """  // ---------- Versteckte Aktionen: lange drücken (0,7 s) ->
   longPress($('today-stat'), () => {
     const T = tr(), off = !unlimited();
     ask(off ? T.limitOffQ : T.limitOnQ, off ? T.limitOffInfo : T.limitOnInfo, off ? T.limitOffYes : T.limitOnYes, () => {
-      try { if (off) localStorage.setItem('brain-gym-unlimited', '1'); else localStorage.removeItem('brain-gym-unlimited'); } catch {}
+      try { if (off) localStorage.setItem('brain-gym-unlimited', today()); else localStorage.removeItem('brain-gym-unlimited'); } catch {}
       render(); updateStart(); toast(off ? tr().limitOffDone : tr().limitOnDone);
     });
   });

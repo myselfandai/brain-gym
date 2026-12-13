@@ -541,8 +541,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
     return { date: today(), count: 0 };
   }
   function setDaily(v) { try { localStorage.setItem('sudoku-daily', JSON.stringify(v)); } catch {} }
-  // Verstecktes Ausschalten des Tageslimits (lange auf „Heute“ drücken)
-  const unlimited = () => { try { return localStorage.getItem('brain-gym-unlimited') === '1'; } catch { return false; } };
+  // Verstecktes Ausschalten des Tageslimits (lange auf „Heute“ drücken), gilt nur für den Tag, an dem es aktiviert wurde
+  const unlimited = () => { try { return localStorage.getItem('brain-gym-unlimited') === today(); } catch { return false; } };
   const limitLabel = () => unlimited() ? '∞' : LIMIT;
   const limitReached = () => !unlimited() && daily().count >= LIMIT;
 
@@ -581,8 +581,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   // ---------- Sprachen ----------
   const TEXT = {
     de: {
-      limitOffQ: 'Tageslimit aufheben?', limitOffInfo: 'Dann kannst du beliebig viele Rätsel am Tag spielen. Wieder einschalten: lange auf „Heute“ drücken.', limitOffYes: 'Aufheben',
-      limitOnQ: 'Tageslimit wieder einschalten?', limitOnInfo: 'Dann sind wieder höchstens drei Rätsel am Tag möglich.', limitOnYes: 'Einschalten', limitOffDone: 'Tageslimit aufgehoben.', limitOnDone: 'Tageslimit wieder an.',
+      limitOffQ: 'Tageslimit für heute aufheben?', limitOffInfo: 'Dann kannst du heute beliebig viele Rätsel spielen. Ab morgen gilt wieder: drei am Tag.', limitOffYes: 'Aufheben',
+      limitOnQ: 'Tageslimit wieder einschalten?', limitOnInfo: 'Dann sind wieder höchstens drei Rätsel am Tag möglich.', limitOnYes: 'Einschalten', limitOffDone: 'Tageslimit für heute aufgehoben.', limitOnDone: 'Tageslimit wieder an.',
       resetQ: 'Alle Bestzeiten löschen?', resetInfo: 'Das gilt für alle vier Level und lässt sich nicht rückgängig machen.', resetYes: 'Löschen', resetNo: 'Abbrechen', resetDone: 'Bestzeiten gelöscht.', bestTitle: 'Lange drücken zum Zurücksetzen',
       pause: 'Pause', pauseTitle: 'Pause (P)', tapResume: 'Tippen zum Weiterspielen', share: 'Teilen', shareLink: 'Link teilen', scan: 'Mit der Handykamera scannen', copied: 'Link kopiert!',
       shareText: 'Brain Gym – drei Sudokus am Tag', pauseWord: 'PAUSE', shareWord: 'TEILEN!',
@@ -611,8 +611,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
       cHard: n => `Hier passen noch ${n} Zahlen. Nochmal „Tipp“ zeigt ein leichteres Feld.`,
     },
     en: {
-      limitOffQ: 'Remove the daily limit?', limitOffInfo: 'You can then play as many puzzles a day as you like. To switch it back on, long-press “Today”.', limitOffYes: 'Remove',
-      limitOnQ: 'Turn the daily limit back on?', limitOnInfo: 'You’ll be back to at most three puzzles a day.', limitOnYes: 'Turn on', limitOffDone: 'Daily limit removed.', limitOnDone: 'Daily limit back on.',
+      limitOffQ: 'Remove today’s limit?', limitOffInfo: 'You can play as many puzzles as you like today. From tomorrow it’s three a day again.', limitOffYes: 'Remove',
+      limitOnQ: 'Turn the daily limit back on?', limitOnInfo: 'You’ll be back to at most three puzzles a day.', limitOnYes: 'Turn on', limitOffDone: 'Limit removed for today.', limitOnDone: 'Daily limit back on.',
       resetQ: 'Delete all best times?', resetInfo: 'This applies to all four levels and can’t be undone.', resetYes: 'Delete', resetNo: 'Cancel', resetDone: 'Best times deleted.', bestTitle: 'Long-press to reset',
       pause: 'Pause', pauseTitle: 'Pause (P)', tapResume: 'Tap to resume', share: 'Share', shareLink: 'Share link', scan: 'Scan with your phone camera', copied: 'Link copied!',
       shareText: 'Brain Gym – three sudokus a day', pauseWord: 'PAUSE', shareWord: 'SHARE!',
@@ -641,8 +641,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
       cHard: n => `${n} numbers still fit here. Tap “Hint” again for an easier cell.`,
     },
     it: {
-      limitOffQ: 'Togliere il limite giornaliero?', limitOffInfo: 'Potrai giocare tutti i puzzle che vuoi. Per riattivarlo, tieni premuto „Oggi“.', limitOffYes: 'Togli',
-      limitOnQ: 'Riattivare il limite giornaliero?', limitOnInfo: 'Tornerai a un massimo di tre puzzle al giorno.', limitOnYes: 'Riattiva', limitOffDone: 'Limite giornaliero tolto.', limitOnDone: 'Limite giornaliero riattivato.',
+      limitOffQ: 'Togliere il limite per oggi?', limitOffInfo: 'Oggi potrai giocare tutti i puzzle che vuoi. Da domani si torna a tre al giorno.', limitOffYes: 'Togli',
+      limitOnQ: 'Riattivare il limite giornaliero?', limitOnInfo: 'Tornerai a un massimo di tre puzzle al giorno.', limitOnYes: 'Riattiva', limitOffDone: 'Limite tolto per oggi.', limitOnDone: 'Limite giornaliero riattivato.',
       resetQ: 'Cancellare tutti i record?', resetInfo: 'Vale per tutti e quattro i livelli e non si può annullare.', resetYes: 'Cancella', resetNo: 'Annulla', resetDone: 'Record cancellati.', bestTitle: 'Tieni premuto per azzerare',
       pause: 'Pausa', pauseTitle: 'Pausa (P)', tapResume: 'Tocca per riprendere', share: 'Condividi', shareLink: 'Condividi link', scan: 'Inquadra con la fotocamera', copied: 'Link copiato!',
       shareText: 'Brain Gym – tre sudoku al giorno', pauseWord: 'PAUSA', shareWord: 'CONDIVIDI!',
@@ -671,8 +671,8 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
       cHard: n => `Qui ci stanno ancora ${n} numeri. Tocca di nuovo “Aiuto” per una casella più facile.`,
     },
     ja: {
-      limitOffQ: '1日の上限を解除しますか？', limitOffInfo: '1日に何問でも遊べるようになります。元に戻すには「今日」を長押し。', limitOffYes: '解除',
-      limitOnQ: '1日の上限を戻しますか？', limitOnInfo: 'また1日3問までになります。', limitOnYes: '戻す', limitOffDone: '1日の上限を解除しました。', limitOnDone: '1日の上限を戻しました。',
+      limitOffQ: '今日だけ上限を解除しますか？', limitOffInfo: '今日は何問でも遊べます。明日からはまた1日3問です。', limitOffYes: '解除',
+      limitOnQ: '1日の上限を戻しますか？', limitOnInfo: 'また1日3問までになります。', limitOnYes: '戻す', limitOffDone: '今日の上限を解除しました。', limitOnDone: '1日の上限を戻しました。',
       resetQ: 'ベストタイムをすべて消去しますか？', resetInfo: '4つのレベルすべてが対象で、元に戻せません。', resetYes: '消去', resetNo: 'キャンセル', resetDone: 'ベストタイムを消去しました。', bestTitle: '長押しでリセット',
       pause: '一時停止', pauseTitle: '一時停止 (P)', tapResume: 'タップして再開', share: 'シェア', shareLink: 'リンクをシェア', scan: 'スマホのカメラで読み取ってね', copied: 'リンクをコピーしました！',
       shareText: 'Brain Gym – 1日3問の数独', pauseWord: 'ポーズ', shareWord: 'シェア！',
@@ -1096,7 +1096,7 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   longPress($('today-stat'), () => {
     const T = tr(), off = !unlimited();
     ask(off ? T.limitOffQ : T.limitOnQ, off ? T.limitOffInfo : T.limitOnInfo, off ? T.limitOffYes : T.limitOnYes, () => {
-      try { if (off) localStorage.setItem('brain-gym-unlimited', '1'); else localStorage.removeItem('brain-gym-unlimited'); } catch {}
+      try { if (off) localStorage.setItem('brain-gym-unlimited', today()); else localStorage.removeItem('brain-gym-unlimited'); } catch {}
       render(); updateStart(); toast(off ? tr().limitOffDone : tr().limitOnDone);
     });
   });
