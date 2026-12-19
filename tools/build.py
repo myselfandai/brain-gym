@@ -12,7 +12,7 @@ style, body = rest.split("</style>", 1)
 pre = pre.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 
 head_extra = """<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="description" content="Sudoku: drei Rätsel am Tag, vier Schwierigkeitsstufen, Notizen und Bestzeiten.">
 <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11161d" media="(prefers-color-scheme: dark)">

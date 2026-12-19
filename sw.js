@@ -1,5 +1,5 @@
 // Offline-Unterstützung für Brain Gym. Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'v27';
+const VERSION = 'v28';
 const CACHE = `brain-gym-${VERSION}`;
 const FILES = [
   './',

@@ -38,6 +38,9 @@
 }
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
+/* iOS: Schrift im Querformat nicht aufblähen und nichts seitlich überstehen lassen – sonst bleibt die Ansicht nach dem Zurückdrehen kaputt */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: hidden; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -1061,6 +1064,15 @@ html:lang(ja) .reset-q { font-family: "Dela Gothic One", sans-serif; font-size: 
   // iPhone-Web-App bleibt oft im Hintergrund offen: beim Zurückkehren erneut prüfen
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNewDay(); });
   window.addEventListener('pageshow', () => checkNewDay());
+  // iOS: nach dem Drehen bleibt Safari manchmal vergrößert oder seitlich verschoben stehen – Ansicht zurücksetzen
+  const portraitMq = matchMedia('(orientation: portrait)');
+  const resetView = () => {
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp) { const c = vp.content.replace(/,\s*maximum-scale=[^,]*/, ''); vp.content = c + ', maximum-scale=1'; }
+    [60, 400].forEach(t => setTimeout(() => window.scrollTo(0, window.scrollY), t));
+  };
+  portraitMq.addEventListener ? portraitMq.addEventListener('change', resetView) : portraitMq.addListener(resetView);
+  window.addEventListener('orientationchange', resetView);
 
   // ---------- Versteckte Aktionen: lange drücken (0,7 s) -> Abfrage ----------
   // „Bestzeit“: alle Bestzeiten löschen. „Heute“: Tageslimit aus- bzw. wieder einschalten. Kurzes Tippen tut nichts.
